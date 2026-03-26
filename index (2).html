@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Payal ❤️ Tu Majhi Forever | The Big Proposal</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe0ea 100%);
+            color: #2d1b2c;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffd9e3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e8436e;
+            border-radius: 10px;
+        }
+
+        /* Floating Hearts & Rings Container */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .floating-heart, .floating-ring {
+            position: absolute;
+            bottom: -20px;
+            user-select: none;
+            animation: floatUp linear forwards;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        .floating-heart {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            text-shadow: 0 0 6px #ffb7c5;
+        }
+        .floating-ring {
+            font-size: 1.2rem;
+            color: #ffaa44;
+            text-shadow: 0 0 4px #ffdd88;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff4d6d;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.9rem;
+        }
+        .music-control:hover {
+            transform: scale(1.08);
+            background: #e63956;
+        }
+
+        /* Main container - BIGGER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem 5rem;
+        }
+
+        section {
+            background: rgba(255, 250, 252, 0.92);
+            backdrop-filter: blur(3px);
+            border-radius: 60px;
+            padding: 2.8rem 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 28px 45px -18px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 190, 200, 0.8);
+            transition: transform 0.2s ease;
+        }
+
+        h1, h2 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2.6rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            border-left: 10px solid #ff4d6d;
+            padding-left: 1.2rem;
+            color: #b13b54;
+        }
+
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #ffeef2, #ffe2ea);
+            border: 2px solid #ffb7c5;
+            padding: 3rem 2rem;
+        }
+
+        .typing-area {
+            font-size: 2.9rem;
+            font-weight: 800;
+            color: #d93c64;
+            margin: 1rem 0;
+            min-height: 150px;
+            line-height: 1.3;
+        }
+        .cute-line {
+            font-size: 1.5rem;
+            background: #fff0f3;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            color: #ac4a62;
+            font-weight: 500;
+        }
+
+        /* Cards Grid */
+        .moments-grid, .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .card {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 15px 25px rgba(233, 70, 110, 0.1);
+            border: 1px solid #ffd9e2;
+        }
+        .card i {
+            font-size: 3.2rem;
+            color: #ff4d6d;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin: 0.8rem 0;
+        }
+        .card p {
+            color: #5a3e47;
+            font-size: 1rem;
+        }
+
+        .story-text {
+            background: #fffafc;
+            padding: 2rem;
+            border-radius: 40px;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            border-left: 6px solid #ff90aa;
+        }
+
+        .reason-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .reason-item {
+            background: #fff0f4;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        .reason-item i {
+            font-size: 2rem;
+            color: #ff4d6d;
+        }
+
+        /* promise section */
+        .promise-section {
+            background: #ffeef4;
+            text-align: center;
+        }
+        .promise-card {
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            margin-top: 1.2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+        .promise-card p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .signature {
+            font-style: italic;
+            font-weight: 600;
+            color: #ff4d6d;
+        }
+
+        /* proposal section */
+        .proposal-card {
+            text-align: center;
+            background: #ffecf0;
+        }
+        .btn-click {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 70px;
+            cursor: pointer;
+            box-shadow: 0 12px 25px #ffb7c5;
+            transition: 0.2s;
+            margin: 1rem 0;
+        }
+        .btn-click:hover {
+            background: #e63956;
+            transform: scale(1.02);
+        }
+        .hidden-proposal {
+            display: none;
+            margin-top: 2.5rem;
+            background: white;
+            border-radius: 55px;
+            padding: 2.5rem;
+            animation: fadeScale 0.5s ease;
+        }
+        .proposal-message {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #c42c52;
+            margin-bottom: 1.8rem;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .yes-btn, .no-btn {
+            padding: 0.9rem 2.2rem;
+            font-size: 1.4rem;
+            border-radius: 60px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .yes-btn {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 6px 14px #ffb0c0;
+        }
+        .no-btn {
+            background: #e0e0e0;
+            color: #5a3e47;
+        }
+        .yes-btn:hover {
+            background: #e63956;
+            transform: scale(1.03);
+        }
+        .no-btn:hover {
+            background: #c9c9c9;
+        }
+        .final-thanks {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d6345a;
+            margin-top: 1.5rem;
+            background: #ffeef2;
+            padding: 1.2rem;
+            border-radius: 70px;
+        }
+
+        /* surprise note & countdown */
+        .surprise-note {
+            margin-top: 2rem;
+            background: #fff0e0;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #c4522a;
+            border: 1px dashed #ffa07a;
+        }
+        .countdown-timer {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #ffecdc;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: #d94f2a;
+        }
+        .secret-message {
+            margin-top: 1.5rem;
+            background: #ffdee8;
+            border-radius: 40px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .secret-message:hover {
+            background: #ffc0d0;
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            color: #b1556e;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                padding: 1.2rem;
+            }
+            section {
+                padding: 1.8rem;
+            }
+            .typing-area {
+                font-size: 2rem;
+            }
+            .btn-click {
+                font-size: 1.5rem;
+                padding: 0.9rem 2rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .proposal-message {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div class="heart-container" id="heartContainer"></div>
+
+<!-- Music control button -->
+<button class="music-control" id="musicToggleBtn">
+    <i class="fas fa-music"></i>
+</button>
+
+<div class="container">
+    <!-- 1️⃣ HOME SECTION -->
+    <section class="hero">
+        <div class="typing-area" id="typingEffect"></div>
+        <div class="cute-line">
+            <i class="fas fa-heart" style="color:#ff4d6d;"></i> तुझ्यासाठी खास बनवलंय हे खास website, पायल <i class="fas fa-heart" style="color:#ff4d6d;"></i>
+        </div>
+    </section>
+
+    <!-- 2️⃣ OUR STORY SECTION -->
+    <section>
+        <h2>✨ आपली गोष्ट ✨</h2>
+        <div class="story-text">
+            <p>🌸 <strong>First year पासून crush</strong> — हो, पहिल्यांदा तुला पाहिलं तेव्हाच मनात काहीतरी हललं. तू हसलीस आणि मला वाटलं, ही मुलगी वेगळी आहे. 😍</p>
+            <p>💬 मग हळूहळू <strong>friendship</strong> झाली. रोजच्या गप्पा, हसणं, चिडवणं… तुझ्याशी बोलायला सुरुवात केल्यापासून माझा दिवस bright होतो. तू मला समजून घेतलंस, माझ्या आनंदात आनंद मानलास. 📱✨</p>
+            <p>🎀 आमच्या chats मधले ते छोटे छोटे मोमेंट्स, रात्री उशिरापर्यंत बोलणं, मजेदार मिम्स — हे सगळं माझ्यासाठी precious आहे. तू माझ्या आयुष्यात आलीस तेव्हापासून सगळं सुंदर झालं. ❤️</p>
+            <p style="margin-top: 12px;">💞 तुझ्याशी बोलणं हा माझ्या दिवसातला सर्वोत्तम भाग आहे. तुझ्या प्रत्येक हसण्यात माझं जग वसतं.</p>
+        </div>
+    </section>
+
+    <!-- 3️⃣ SPECIAL MOMENTS (Marathi) -->
+    <section>
+        <h2>💭 थोडे खास क्षण</h2>
+        <div class="moments-grid">
+            <div class="card">
+                <h3>पहिलं चॅट 💬</h3>
+                <p>सिंपल "हाय" पासून सुरू झालेलं चॅट… आता रोज बोलायची सवय झाली आहे 🙂</p>
+            </div>
+            <div class="card">
+                <h3>तू हसलीस तेव्हा 😄</h3>
+                <p>तुझं हसणं… खरंच मूड चेंज करतं. सिंपल पण खास आहे.</p>
+            </div>
+            <div class="card">
+                <h3>रँडम टॉक्स 📱</h3>
+                <p>काही स्पेशल टॉपिक नसतो… पण तुझ्याशी बोलायला नेहमी आवडतं.</p>
+            </div>
+            <div class="card">
+                <h3>चिडवण्याचे क्षण 😏</h3>
+                <p>तू मला चिडवतेस… पण खरंच ते मोमेंट्स मला आवडतात.</p>
+            </div>
+            <div class="card">
+                <h3>छोट्या छोट्या गोष्टी ❤️</h3>
+                <p>तुझी केअर, तुझे मेसेज… हे सगळे छोटे पण माझ्यासाठी मोठे आहेत.</p>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top: 15px;">
+            ✨ हे फक्त काही क्षण… बाकी सगळं अजून लिहायचं आहे आपल्या स्टोरी मध्ये ✨
+        </p>
+    </section>
+
+    <!-- 4️⃣ WHY YOU + PROMISE SECTION -->
+    <section>
+        <h2>🌹 तू का आवडतेस? 🌹</h2>
+        <div class="why-grid">
+            <div class="reason-list">
+                <div class="reason-item"><i class="fas fa-heart"></i> <span><strong>Tu care kartes</strong> — माझी काळजी घेतेस, माझ्या सुख-दुःखात असतेस.</span></div>
+                <div class="reason-item"><i class="fas fa-comments"></i> <span><strong>Tu majhyashi boltes</strong> — गप्पा म्हणजे आपल्यातलं खास कनेक्शन.</span></div>
+                <div class="reason-item"><i class="fas fa-star"></i> <span><strong>Tu special ahes</strong> — तुझ्यासारखी मैत्रीण, सोबती कोणीच नाही.</span></div>
+                <div class="reason-item"><i class="fas fa-laugh-beam"></i> <span><strong>Tu hasavate</strong> — माझे दुःख तू हसूमध्ये बदलून टाकतेस.</span></div>
+            </div>
+        </div>
+        <p style="margin-top: 1.5rem; background: #ffeef2; border-radius: 35px; padding: 0.8rem 1.5rem; text-align: center; font-size: 1.1rem;">💖 तू फक्त माझी best friend नाही, तर माझ्या heart ची queen आहेस 💖</p>
+    </section>
+
+    <!-- NEW: माझं वचन -->
+    <section class="promise-section">
+        <h2>💌 माझं तुझ्यासाठी वचन 💌</h2>
+        <div class="promise-card">
+            <p>🌸 पायल, मला माहित आहे की मी भूतकाळात खूप चुका केल्या. मी कधी कधी वाईट वागलो, बरंच काही घडलं. पण तू माझ्या आयुष्यात आलीस तेव्हापासून मला जाणवलं की मला बदलायचं आहे. तुझ्यासाठी, आणि स्वतःसाठीही.</p>
+            <p>❤️ आता मी पूर्णपणे सुधारलो आहे. माझ्या past मधल्या सगळ्या चुका मागे सोडल्या आहेत. तुझ्याशिवाय माझी कल्पनाच नाही. मी तुझ्यावर खूप प्रेम करतो आणि आत्तापासून फक्त तुझाच राहीन.</p>
+            <p>✨ <strong>तू माझ्यावर विश्वास ठेव, मी तुला कधीही दुखावणार नाही. हे माझं शब्दांचं वचन आहे.</strong> ✨</p>
+            <div class="signature">— तुझा आता आणि नेहमीसाठी</div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ FINAL PROPOSAL + SURPRISE NOTE + COUNTDOWN -->
+    <section class="proposal-card">
+        <h2>💍 The Final Question 💍</h2>
+        <button class="btn-click" id="revealProposalBtn">✨ Click कर ✨</button>
+        <div id="proposalHiddenBox" class="hidden-proposal">
+            <div class="proposal-message">
+                ❤️ Mala tu avadtes... tu majhi girlfriend hoshil ka? ❤️
+            </div>
+            <div class="action-buttons">
+                <button class="yes-btn" id="yesResponseBtn">होय ❤️ (हो)</button>
+                <button class="no-btn" id="noResponseBtn">नाही 😢 (नको नको)</button>
+            </div>
+            <div id="responseMessage"></div>
+        </div>
+
+        <!-- Surprise Note (initially hidden) -->
+        <div id="surpriseNoteContainer" class="surprise-note" style="display: none;">
+            🎁 <strong>हो बोललीस तर April 11 ला surprise आहे!</strong> 🎁<br>
+            तुझ्यासाठी खास प्लॅन केलाय. माझ्यावर विश्वास ठेव.
+            <div id="countdownTimer" class="countdown-timer"></div>
+        </div>
+
+        <!-- Extra Secret Message -->
+        <div class="secret-message" id="secretMsgBtn">
+            <i class="fas fa-envelope"></i> एक छोटं सिक्रेट मेसेज 🕊️
+        </div>
+        <div id="secretReveal" style="display: none; margin-top: 1rem; background: #fff0fa; border-radius: 30px; padding: 1rem;">
+            💫 "तू माझ्या आयुष्यात आलीस तेव्हापासून मी स्वतःला सुधारलो. तू माझी प्रेरणा आहेस. मी तुझ्यावर खूप प्रेम करतो." 💫
+        </div>
+    </section>
+
+    <footer>
+        <p>✧ तुझ्यासाठी, पायल ✧ <i class="fas fa-heart" style="color:#ff4d6d;"></i>  (प्रेमाने बनवलं, पूर्ण ह्रदयाने)</p>
+    </footer>
+</div>
+
+<script>
+    // ========== 1. Typing effect ==========
+    const typedTextSpan = document.getElementById("typingEffect");
+    const fullText = "Hi Payal 💕,\nतू आलीस तेव्हापासून आयुष्य सुंदर झालं...";
+    let i = 0;
+    function typeWriter() {
+        if (i < fullText.length) {
+            typedTextSpan.innerHTML += fullText.charAt(i);
+            i++;
+            setTimeout(typeWriter, 70);
+        } else {
+            const extra = document.createElement("div");
+            extra.style.marginTop = "15px";
+            extra.style.fontSize = "1.4rem";
+            extra.innerHTML = "🌸 तुझ्यासाठी हे मोठं सरप्राईज, पण खरं तर तूच सर्वात मोठं surprise आहेस 🌸";
+            typedTextSpan.appendChild(extra);
+        }
+    }
+    window.addEventListener("load", () => {
+        typedTextSpan.innerHTML = "";
+        typeWriter();
+    });
+
+    // ========== 2. Floating Hearts & Rings Animation ==========
+    const heartContainer = document.getElementById("heartContainer");
+    function createFloatingItem(type = 'heart') {
+        const el = document.createElement("div");
+        if (type === 'heart') {
+            el.classList.add("floating-heart");
+            el.innerHTML = ["❤️", "💖", "💗", "💓", "🌸", "✨", "💘"][Math.floor(Math.random() * 7)];
+        } else {
+            el.classList.add("floating-ring");
+            el.innerHTML = ["💍", "💎", "✨", "⭐"][Math.floor(Math.random() * 4)];
+        }
+        const size = Math.random() * 1.3 + 0.8;
+        el.style.fontSize = `${size}rem`;
+        el.style.left = Math.random() * 100 + "%";
+        el.style.animationDuration = Math.random() * 4 + 3 + "s";
+        el.style.opacity = Math.random() * 0.7 + 0.4;
+        heartContainer.appendChild(el);
+        setTimeout(() => el.remove(), 6500);
+    }
+    setInterval(() => createFloatingItem('heart'), 600);
+    setInterval(() => createFloatingItem('ring'), 2000); // rings occasionally
+
+    // ========== 3. Background Music - Romantic & Reliable ==========
+    const audio = new Audio("https://assets.mixkit.co/music/preview/mixkit-love-romantic-melody-239.mp3");
+    audio.loop = true;
+    audio.volume = 0.35;
+    let musicPlaying = false;
+    const musicBtn = document.getElementById("musicToggleBtn");
+
+    function toggleMusic() {
+        if (musicPlaying) {
+            audio.pause();
+            musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            musicBtn.style.background = "#ff4d6d";
+            musicPlaying = false;
+        } else {
+            audio.play().then(() => {
+                musicPlaying = true;
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                musicBtn.style.background = "#c42c52";
+            }).catch(e => {
+                console.log("Autoplay blocked, click again");
+                alert("🔊 संगीत सुरु करण्यासाठी पुन्हा एकदा क्लिक करा (Click again to start music)");
+            });
+        }
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    // ========== 4. Proposal Logic ==========
+    const revealBtn = document.getElementById("revealProposalBtn");
+    const hiddenBox = document.getElementById("proposalHiddenBox");
+    const yesBtn = document.getElementById("yesResponseBtn");
+    const noBtn = document.getElementById("noResponseBtn");
+    const responseMsgDiv = document.getElementById("responseMessage");
+    const surpriseNoteDiv = document.getElementById("surpriseNoteContainer");
+    const countdownDiv = document.getElementById("countdownTimer");
+
+    revealBtn.addEventListener("click", () => {
+        hiddenBox.style.display = "block";
+        document.querySelector(".proposal-card").scrollIntoView({ behavior: "smooth", block: "center" });
+        for (let i=0; i<25; i++) {
+            setTimeout(() => createFloatingItem('heart'), i*40);
+        }
+        revealBtn.disabled = true;
+        revealBtn.style.opacity = "0.6";
+        revealBtn.innerText = "✨ Surprise revealed ✨";
+    });
+
+    // Countdown to April 11
+    function updateCountdown() {
+        const target = new Date(new Date().getFullYear(), 3, 11); // April 11 (month 3)
+        const now = new Date();
+        if (now > target) target.setFullYear(target.getFullYear() + 1);
+        const diff = target - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        countdownDiv.innerHTML = `⏳ April 11 ला बाकी: ${days} दिवस, ${hours} तास, ${mins} मिनिटे ⏳`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    // YES action
+    yesBtn.addEventListener("click", () => {
+        responseMsgDiv.innerHTML = '<div class="final-thanks">🎉 धन्यवाद पायल! तू माझी girlfriend झालीस! मी तुझ्यावर खूप प्रेम करतो 🎉 ❤️❤️❤️</div>';
+        for (let i = 0; i < 100; i++) {
+            setTimeout(() => createFloatingItem('heart'), i * 30);
+            setTimeout(() => createFloatingItem('ring'), i * 45);
+        }
+        let showerInterval = setInterval(() => {
+            for (let i=0;i<8;i++) createFloatingItem('heart');
+        }, 250);
+        setTimeout(() => clearInterval(showerInterval), 5000);
+        
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        yesBtn.style.opacity = "0.5";
+        noBtn.style.opacity = "0.5";
+        
+        const extraMsg = document.createElement("div");
+        extraMsg.innerHTML = "💞 I LOVE YOU PAYAL - FOREVER 💞";
+        extraMsg.style.marginTop = "1.2rem";
+        extraMsg.style.fontWeight = "bold";
+        extraMsg.style.fontSize = "1.6rem";
+        responseMsgDiv.appendChild(extraMsg);
+        
+        surpriseNoteDiv.style.display = "block";
+        surpriseNoteDiv.style.animation = "fadeScale 0.5s ease";
+        setTimeout(() => {
+            surpriseNoteDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 300);
+    });
+
+    // NO button playful
+    noBtn.addEventListener("click", () => {
+        responseMsgDiv.innerHTML = '<div class="final-thanks" style="background:#ffdddd;">😢 अरेच्चा! पण एक सेकंद... button पुन्हा दाबून पहा? 😜 (तुला माहित आहे मी खूप जिद्दी आहे!)</div>';
+        noBtn.style.transform = "translateX(12px)";
+        setTimeout(() => { noBtn.style.transform = "translateX(0px)"; }, 200);
+        setTimeout(() => {
+            if (responseMsgDiv.innerHTML.includes("पुन्हा दाबून पहा")) {
+                responseMsgDiv.innerHTML += '<div style="margin-top:15px;">🌸 प्लीज, माझं heart तुला फक्त हवं आहे. हो म्हणशील का? 🌸</div>';
+                yesBtn.style.animation = "pulse 0.6s infinite";
+                const styleSheet = document.createElement("style");
+                styleSheet.textContent = `@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.07); background:#ff1e4d; } 100% { transform: scale(1); } }`;
+                document.head.appendChild(styleSheet);
+            }
+        }, 1400);
+    });
+
+    // Secret message reveal
+    const secretBtn = document.getElementById("secretMsgBtn");
+    const secretReveal = document.getElementById("secretReveal");
+    secretBtn.addEventListener("click", () => {
+        if (secretReveal.style.display === "none") {
+            secretReveal.style.display = "block";
+            secretReveal.style.animation = "fadeScale 0.4s ease";
+            createFloatingItem('heart');
+        } else {
+            secretReveal.style.display = "none";
+        }
+    });
+    
+    // ========== 5. Extra Interactions ==========
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = "translateY(-10px)";
+            createFloatingItem('heart');
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = "translateY(0)";
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (Math.random() < 0.2) createFloatingItem('heart');
+    });
+
+    audio.preload = "auto";
+    console.log("💖 FINAL BIG PROPOSAL READY WITH COUNTDOWN & SECRET MESSAGE 💖");
+</script>
+
+<style>
+    .btn-click:active {
+        transform: scale(0.97);
+    }
+    .yes-btn:active, .no-btn:active {
+        transform: scale(0.96);
+    }
+    @keyframes gentlePop {
+        0% { transform: scale(0.98);}
+        100% { transform: scale(1);}
+    }
+    .hidden-proposal {
+        animation: gentlePop 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .surprise-note, .secret-message {
+        transition: all 0.3s;
+    }
+    .promise-card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+    .secret-message {
+        cursor: pointer;
+        background: #ffecf0;
+    }
+    .countdown-timer {
+        font-size: 1.2rem;
+        margin-top: 0.8rem;
+        background: #ffddcc;
+    }
+</style>
+</body>
+</html>
